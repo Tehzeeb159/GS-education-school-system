@@ -1,0 +1,61 @@
+/* ---------- Login, landing, loading ---------- */
+.boot{padding:40px;text-align:center;color:var(--mut)}
+.login-wrap{min-height:100vh;min-height:100dvh}
+.login-card{max-width:380px;margin:36px auto;display:flex;flex-direction:column;gap:12px;padding:22px}
+.login-card h2{margin:0}
+.login-card label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.login-card label.inline{flex-direction:row;align-items:center;gap:8px}
+.login-card label.inline input{width:auto}
+.login-card .err{margin:0}
+.login-card button.pri{padding:11px;font-size:16px}
+.login-card button:disabled{opacity:.6}
+.land-body{max-width:900px;margin:28px auto;padding:0 20px}
+.land-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.land-card{display:block;background:var(--pan);border:1px solid var(--line);border-top:6px solid;border-radius:8px;padding:22px;text-decoration:none;color:var(--ink)}
+.land-card b{font-size:20px;color:var(--acc)}
+.land-card:hover{border-color:var(--acc)}
+.land-user{margin-top:22px;color:var(--mut);font-size:14px}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%}
+  input,select,textarea{font-size:16px;min-height:42px}         /* stops iPhone zooming into fields */
+  button{min-height:40px}
+  button.sm{min-height:34px;padding:4px 10px}
+  main{padding:12px}
+  .band{padding:10px 14px;font-size:16px}
+  .top h2{font-size:20px}
+  .top>div{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  .top>div>button{flex:1 1 auto}
+  .tools>*{flex:1 1 140px}
+  .tools input,.tools select{width:100%}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .card b{font-size:19px}
+  /* menu becomes a scrollable bar that stays at the top while you scroll */
+  aside{position:sticky;top:0;z-index:20;gap:2px;padding:6px calc(6px + env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
+  aside button{flex:none;white-space:nowrap;padding:9px 12px;min-height:40px}
+  aside button[data-a=fold]{display:none}
+  .tw{-webkit-overflow-scrolling:touch}
+  th,td{padding:8px 8px}
+  /* pop-up windows become a sheet from the bottom of the screen */
+  dialog{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0 0;border-radius:14px 14px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .bar{flex-wrap:wrap}
+  .bar button{flex:1 1 auto}
+  #toasts{left:12px;right:12px;align-items:stretch}
+  .slip .sg{grid-template-columns:auto 1fr}
+  .rc .ri{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- Large screens ---------- */
+@media (min-width:1400px){ main{padding:26px 34px} }
+
+/* sticky menu on phones must not print */
+@media print{ .login-wrap,.land-body{display:none} }
+
+/* ---------- Polish ---------- */
+.mw>div a{color:var(--acc);text-decoration:none;font-weight:500;padding:4px 2px}
+.mw>div a:hover{text-decoration:underline}
+@media (min-width:701px){
+  aside{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;align-self:start}
+}
+@media print{ aside{position:static;height:auto} }
